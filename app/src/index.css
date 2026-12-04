@@ -59,6 +59,7 @@ html {
   --he-bg: #f0eeea;
   --he-text: #0a0a0a;
   --he-text-muted: #888;
+  --he-border: rgba(10, 10, 10, 0.16);
 
   /* Font families */
   --font-mono:
@@ -118,6 +119,7 @@ html {
   --he-bg: #0a0a0a;
   --he-text: #f0eeea;
   --he-text-muted: #aaa;
+  --he-border: rgba(240, 238, 234, 0.18);
 }
 
 ::selection {
@@ -1103,37 +1105,62 @@ nav.scrolled .nav-controls {
 
 .he-detail-card {
   border-radius: 16px;
-  border: 1px solid var(--color-nav-border);
+  border: 1px solid var(--he-border);
   background: var(--color-nav-pill);
   overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  padding: clamp(12px, 1.6vw, 18px);
-  transition:
-    border-color 0.25s ease,
-    transform 0.25s ease;
+  perspective: 1400px;
+  cursor: pointer;
+  transition: border-color 0.25s ease;
 }
 
 .he-detail-card:hover {
   border-color: #7bc880;
-  transform: translateY(-4px);
 }
 
 [data-theme='light'] .he-detail-card:hover {
   border-color: #433079;
 }
 
+.he-card-inner {
+  display: grid;
+  transform-style: preserve-3d;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.he-card-inner.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.he-card-face {
+  grid-area: 1 / 1;
+  backface-visibility: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.he-card-front {
+  transform: rotateY(0deg);
+}
+
+.he-card-back {
+  padding: clamp(14px, 1.8vw, 22px);
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+  transform: rotateY(180deg);
+  background: var(--color-nav-pill);
+}
+
 .he-detail-card-img {
   width: 100%;
-  aspect-ratio: 3 / 2;
+  aspect-ratio: 3 / 1.5;
   object-fit: cover;
   display: block;
-  border-radius: 12px;
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.3);
 }
 
 .he-detail-card-body {
-  padding: clamp(12px, 1.4vw, 18px) 2px 2px;
+  padding: clamp(12px, 1.4vw, 18px) clamp(12px, 1.6vw, 18px) clamp(12px, 1.6vw, 18px);
   display: flex;
   flex-direction: column;
   gap: 6px;
@@ -1153,7 +1180,28 @@ nav.scrolled .nav-controls {
   display: -webkit-box;
   -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
+  line-clamp: 3;
   overflow: hidden;
+}
+
+.he-card-back-desc {
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--he-text-muted);
+}
+
+.he-card-back-hint {
+  margin-top: auto;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: var(--he-text-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .he-card-inner {
+    transition: none;
+  }
 }
 
 /* ── Meet the Team Section ── */

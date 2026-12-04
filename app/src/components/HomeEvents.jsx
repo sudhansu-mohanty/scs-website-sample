@@ -169,9 +169,19 @@ export default function HomeEvents() {
   const [hovered, setHovered] = useState(null)
   const [selected, setSelected] = useState(ITEMS[0])
   const [showMoreEvents, setShowMoreEvents] = useState(false)
+  const [flippedCards, setFlippedCards] = useState(() => new Set())
   const isMobile = useIsMobile()
   const current = hovered ?? selected
   const isActive = hovered !== null
+
+  const toggleFlip = (title) => {
+    setFlippedCards((prev) => {
+      const next = new Set(prev)
+      if (next.has(title)) next.delete(title)
+      else next.add(title)
+      return next
+    })
+  }
 
   // Sync selected tab with URL hash (e.g. #academic, #social, #competitions)
   useEffect(() => {
@@ -184,6 +194,7 @@ export default function HomeEvents() {
     window.addEventListener('hashchange', syncHash)
     return () => window.removeEventListener('hashchange', syncHash)
   }, [])
+
 
   const getTheme = () =>
     document.documentElement.getAttribute('data-theme') || 'dark'
@@ -284,15 +295,39 @@ export default function HomeEvents() {
               return (
                 <>
                   <div className="he-detail-grid">
-                    {visibleEvents.map((ev) => (
-                      <div key={ev.title} className="he-detail-card">
-                        <img src={ev.image} alt={ev.title} className="he-detail-card-img" />
-                        <div className="he-detail-card-body">
-                          <h4 className="he-detail-card-title">{ev.title}</h4>
-                          <p className="he-detail-card-desc">{ev.desc}</p>
+                    {visibleEvents.map((ev) => {
+                      const isFlipped = flippedCards.has(ev.title)
+                      return (
+                        <div
+                          key={ev.title}
+                          className="he-detail-card"
+                          role="button"
+                          tabIndex={0}
+                          aria-pressed={isFlipped}
+                          onClick={() => toggleFlip(ev.title)}
+                          onKeyDown={(e) => {
+                            if (e.key === 'Enter' || e.key === ' ') {
+                              e.preventDefault()
+                              toggleFlip(ev.title)
+                            }
+                          }}
+                        >
+                          <div className={`he-card-inner${isFlipped ? ' is-flipped' : ''}`}>
+                            <div className="he-card-face he-card-front">
+                              <img src={ev.image} alt={ev.title} className="he-detail-card-img" />
+                              <div className="he-detail-card-body">
+                                <h4 className="he-detail-card-title">{ev.title}</h4>
+                                <p className="he-detail-card-desc">{ev.desc}</p>
+                              </div>
+                            </div>
+                            <div className="he-card-face he-card-back">
+                              <p className="he-card-back-desc">{ev.desc}</p>
+                              <span className="he-card-back-hint">Click to flip back ↺</span>
+                            </div>
+                          </div>
                         </div>
-                      </div>
-                    ))}
+                      )
+                    })}
                   </div>
                   {hasMore && (
                     <button
