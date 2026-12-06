@@ -1,4 +1,4 @@
-// Synthesized UI sound effects via Web Audio API — no audio files needed.
+// Synthesized UI sound effects via Web Audio API - no audio files needed.
 // AudioContext is created lazily on first call (satisfies browser autoplay policy).
 
 let ctx = null
@@ -18,7 +18,7 @@ function ac() {
   return ctx
 }
 
-// Soft high-pitched tick — for hover
+// Soft high-pitched tick - for hover
 export function playHover() {
   if (muted) return
   try {
@@ -37,7 +37,7 @@ export function playHover() {
   } catch (_) {}
 }
 
-// Slightly deeper, snappier click — for press
+// Slightly deeper, snappier click - for press
 export function playClick() {
   if (muted) return
   try {

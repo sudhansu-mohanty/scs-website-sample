@@ -1,15 +1,15 @@
 import { useEffect, useRef } from 'react'
 
 /*
-  useRef — gives you a stable reference to a DOM element or any value
+  useRef - gives you a stable reference to a DOM element or any value
   that persists across renders WITHOUT triggering a re-render when changed.
   Think of it as a box you can read/write that React doesn't watch.
 
   Here we use refs to directly access the overlay and logo DOM nodes
-  so we can add event listeners and apply inline styles — the same things
+  so we can add event listeners and apply inline styles - the same things
   we did with querySelector() in vanilla JS.
 
-  onComplete — a callback prop. When the intro finishes, this component
+  onComplete - a callback prop. When the intro finishes, this component
   calls onComplete() and the parent (App.jsx) decides what happens next.
 */
 export default function IntroOverlay({ onComplete }) {
@@ -18,14 +18,14 @@ export default function IntroOverlay({ onComplete }) {
   const introLogoRef = useRef(null)
 
   /*
-    useEffect — runs AFTER the component has rendered and the DOM is ready.
+    useEffect - runs AFTER the component has rendered and the DOM is ready.
     Equivalent to putting code at the bottom of a <script> tag in vanilla JS.
 
     The empty array [] at the end means "run this effect only once,
     when the component first mounts". Without it, it would run after
     every re-render.
 
-    The function you return from useEffect is the CLEANUP — it runs
+    The function you return from useEffect is the CLEANUP - it runs
     when the component unmounts (like window.removeEventListener).
   */
   useEffect(() => {
@@ -58,7 +58,7 @@ export default function IntroOverlay({ onComplete }) {
 
     logoFull.addEventListener('animationend', handleAnimationEnd, { once: true })
 
-    // Cleanup — remove the listener if the component unmounts early
+    // Cleanup - remove the listener if the component unmounts early
     return () => {
       logoFull.removeEventListener('animationend', handleAnimationEnd)
     }

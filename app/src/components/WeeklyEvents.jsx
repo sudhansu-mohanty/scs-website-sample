@@ -6,7 +6,7 @@ import { playHover, playClick } from '../utils/sfx'
 gsap.registerPlugin(ScrollTrigger)
 
 /*
-  Weekly recurring events — one full-width row per event, media and info
+  Weekly recurring events - one full-width row per event, media and info
   alternating sides. Content sourced from SCS_Concordia.md › Recurring Events.
 */
 const EVENTS = [
@@ -171,7 +171,7 @@ export default function WeeklyEvents() {
             Weekly Events
           </h2>
           <p className="weekly-sub" ref={subRef}>
-            Two standing sessions run every week during the semester — drop in
+            Two standing sessions run every week during the semester - drop in
             whenever, no signup required.
           </p>
         </div>

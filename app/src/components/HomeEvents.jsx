@@ -2,7 +2,9 @@ import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 
 function useIsMobile() {
-  const [isMobile, setIsMobile] = useState(() => window.matchMedia('(max-width: 680px)').matches)
+  const [isMobile, setIsMobile] = useState(
+    () => window.matchMedia('(max-width: 680px)').matches
+  )
   useEffect(() => {
     const mq = window.matchMedia('(max-width: 680px)')
     const handler = (e) => setIsMobile(e.matches)
@@ -15,12 +17,12 @@ function useIsMobile() {
 const DETAILS = {
   COMPETITIONS: {
     description:
-      'Test your skills, build under pressure, and go head-to-head with the best. SCS organises and supports competitions spanning hackathons, programming contests, and industry challenges — all open to Concordia students.',
+      'Test your skills, build under pressure, and go head-to-head with the best. SCS organises and supports competitions spanning hackathons, programming contests, and industry challenges - all open to Concordia students.',
     events: [
       {
         image: 'https://scsconcordia.com/src/pics/hw.jpg',
         title: 'Hello World Hackathon',
-        desc: "New to coding? The Hello World Competition is the perfect starting point. Explore programming, showcase your creativity, and build your first project — held mid-September.",
+        desc: 'New to coding? The Hello World Competition is the perfect starting point. Explore programming, showcase your creativity, and build your first project - held mid-September.',
       },
       {
         image: 'https://scsconcordia.com/src/pics/csgames.jpg',
@@ -30,7 +32,7 @@ const DETAILS = {
       {
         image: 'https://scsconcordia.com/src/pics/cybersci.jpg',
         title: 'CyberSci',
-        desc: "Canada's national cybersecurity competition. Regional qualifiers and national finals covering ethical hacking, digital forensics, and more — held mid-November.",
+        desc: "Canada's national cybersecurity competition. Regional qualifiers and national finals covering ethical hacking, digital forensics, and more - held mid-November.",
       },
       {
         image: 'https://scsconcordia.com/src/pics/nsec.jpg',
@@ -42,11 +44,16 @@ const DETAILS = {
         title: 'ICPC',
         desc: 'A global programming competition where teams solve complex algorithmic problems under time pressure. Fall tryouts, worldwide representation.',
       },
+      {
+        image: 'https://picsum.photos/seed/h2f/400/260',
+        title: 'Hack 2 the Future',
+        desc: "A forward-thinking hackathon challenging students to build solutions for tomorrow's problems. Push boundaries, experiment boldly, and compete for prizes.",
+      },
     ],
   },
   ACADEMIC: {
     description:
-      'Sharpen your skills and grow your career. SCS runs workshops, panels, and prep sessions designed to help Concordia CS students thrive — in class, in interviews, and beyond.',
+      'Sharpen your skills and grow your career. SCS runs workshops, panels, and prep sessions designed to help Concordia CS students thrive - in class, in interviews, and beyond.',
     events: [
       {
         image: 'https://picsum.photos/seed/acad-1/400/260',
@@ -61,7 +68,7 @@ const DETAILS = {
       {
         image: 'https://picsum.photos/seed/acad-3/400/260',
         title: 'Industry Panel',
-        desc: 'Hear directly from engineers, PMs, and founders at top tech companies. Ask real questions, make real connections — held each semester.',
+        desc: 'Hear directly from engineers, PMs, and founders at top tech companies. Ask real questions, make real connections - held each semester.',
       },
       {
         image: 'https://picsum.photos/seed/acad-4/400/260',
@@ -107,18 +114,18 @@ const DETAILS = {
       {
         image: 'https://picsum.photos/seed/soc-5/400/260',
         title: 'Movie Night',
-        desc: 'Chill out with the community. We screen fan favourites and cult classics — popcorn included, attendance always free.',
+        desc: 'Chill out with the community. We screen fan favourites and cult classics - popcorn included, attendance always free.',
       },
       {
         image: 'https://picsum.photos/seed/soc-6/400/260',
         title: 'Networking Mixer',
-        desc: 'A casual evening connecting students with alumni and industry professionals. No formal agenda — just great conversations and new opportunities.',
+        desc: 'A casual evening connecting students with alumni and industry professionals. No formal agenda - just great conversations and new opportunities.',
       },
     ],
   },
   'WINE & CHEESE': {
     description:
-      'Our flagship annual event. Wine & Cheese brings together students, faculty, and industry professionals for an evening of networking, good food, and great conversation — held every fall semester.',
+      'Our flagship annual event. Wine & Cheese brings together students, faculty, and industry professionals for an evening of networking, good food, and great conversation - held every fall semester.',
     events: [
       {
         image: 'https://picsum.photos/seed/wnc-hero/1200/500',
@@ -129,13 +136,27 @@ const DETAILS = {
   },
 }
 
+const BASE = import.meta.env.BASE_URL
+
 const ITEMS = [
-  { label: 'COMPETITIONS', image: 'https://picsum.photos/seed/scs-dd/300/300', hash: 'competitions' },
-  { label: 'ACADEMIC', image: 'https://picsum.photos/seed/scs-bb/300/300', hash: 'academic' },
-  { label: 'SOCIAL', image: 'https://picsum.photos/seed/scs-cc/300/300', hash: 'social' },
+  {
+    label: 'COMPETITIONS',
+    image: `${BASE}images/event-icons/competitions.jpg`,
+    hash: 'competitions',
+  },
+  {
+    label: 'ACADEMIC',
+    image: `${BASE}images/event-icons/academic.jpg`,
+    hash: 'academic',
+  },
+  {
+    label: 'SOCIAL',
+    image: `${BASE}images/event-icons/social.jpg`,
+    hash: 'social',
+  },
   {
     label: 'WINE & CHEESE',
-    image: 'https://picsum.photos/seed/scs-ee/300/300',
+    image: `${BASE}images/event-icons/winecheese.jpg`,
     hash: 'wine',
   },
 ]
@@ -195,7 +216,6 @@ export default function HomeEvents() {
     return () => window.removeEventListener('hashchange', syncHash)
   }, [])
 
-
   const getTheme = () =>
     document.documentElement.getAttribute('data-theme') || 'dark'
   const [theme, setTheme] = useState(getTheme)
@@ -228,7 +248,7 @@ export default function HomeEvents() {
         transition={{ duration: 0.6, ease: [0.76, 0, 0.24, 1] }}
         viewport={{ once: true, amount: 0.5 }}
       >
-        Click to learn more about our events...
+        Hover & Click to learn more about our events...
       </motion.p>
 
       {/* ── Image strip ── */}
@@ -240,7 +260,10 @@ export default function HomeEvents() {
             onMouseEnter={() => setHovered(item)}
             onMouseLeave={() => setHovered(null)}
             onClick={() => {
-              if (item.href) { window.location.href = item.href; return; }
+              if (item.href) {
+                window.location.href = item.href
+                return
+              }
               setSelected(item)
               setShowMoreEvents(false)
             }}
@@ -287,14 +310,19 @@ export default function HomeEvents() {
             exit={{ opacity: 0, y: -12 }}
             transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
           >
-            <p className="he-detail-desc">{DETAILS[selected.label].description}</p>
+            <p className="he-detail-desc">
+              {DETAILS[selected.label].description}
+            </p>
             {(() => {
               const allEvents = DETAILS[selected.label].events
-              const visibleEvents = isMobile && !showMoreEvents ? allEvents.slice(0, 3) : allEvents
+              const visibleEvents =
+                isMobile && !showMoreEvents ? allEvents.slice(0, 3) : allEvents
               const hasMore = isMobile && allEvents.length > 3
               return (
                 <>
-                  <div className="he-detail-grid">
+                  <div
+                    className={`he-detail-grid${selected.label === 'WINE & CHEESE' ? ' wine-only' : ''}`}
+                  >
                     {visibleEvents.map((ev) => {
                       const isFlipped = flippedCards.has(ev.title)
                       return (
@@ -312,17 +340,27 @@ export default function HomeEvents() {
                             }
                           }}
                         >
-                          <div className={`he-card-inner${isFlipped ? ' is-flipped' : ''}`}>
+                          <div
+                            className={`he-card-inner${isFlipped ? ' is-flipped' : ''}`}
+                          >
                             <div className="he-card-face he-card-front">
-                              <img src={ev.image} alt={ev.title} className="he-detail-card-img" />
+                              <img
+                                src={ev.image}
+                                alt={ev.title}
+                                className="he-detail-card-img"
+                              />
                               <div className="he-detail-card-body">
-                                <h4 className="he-detail-card-title">{ev.title}</h4>
+                                <h4 className="he-detail-card-title">
+                                  {ev.title}
+                                </h4>
                                 <p className="he-detail-card-desc">{ev.desc}</p>
                               </div>
                             </div>
                             <div className="he-card-face he-card-back">
                               <p className="he-card-back-desc">{ev.desc}</p>
-                              <span className="he-card-back-hint">Click to flip back ↺</span>
+                              <span className="he-card-back-hint">
+                                Click to flip back ↺
+                              </span>
                             </div>
                           </div>
                         </div>

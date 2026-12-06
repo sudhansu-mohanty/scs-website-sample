@@ -75,7 +75,7 @@ export default function AboutUs() {
           <p className="about-text" ref={textRef}>
             <span className="white">
               We are the Software Engineering and Computer Science Society at
-              Concordia University — a student-run organization built by and for
+              Concordia University - a student-run organization built by and for
               CS and SE students.
             </span>
             <span className="muted">

@@ -63,7 +63,7 @@ export default function SponsorUs() {
           viewport={{ once: true }}
         >
           Partnering with SCS puts your brand in front of hundreds of motivated
-          computer science students at Concordia University — future engineers,
+          computer science students at Concordia University - future engineers,
           designers, and founders actively looking for opportunities.
         </motion.p>
 
@@ -84,7 +84,7 @@ export default function SponsorUs() {
           ))}
         </motion.div>
 
-        {/* CTAs — English + French */}
+        {/* CTAs - English + French */}
         <motion.div
           className="sp-cta-row"
           variants={fadeUp}

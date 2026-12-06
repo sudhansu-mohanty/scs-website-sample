@@ -4,7 +4,7 @@
 @custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
 
 /* ─────────────────────────────────────────
-   Global styles — imported once in main.jsx
+   Global styles - imported once in main.jsx
    and applied to the whole app.
    ───────────────────────────────────────── */
 
@@ -34,7 +34,7 @@ html {
 
 /* ── Brand palette + dark mode tokens ── */
 :root {
-  /* Raw brand colours — use these to build component tokens below */
+  /* Raw brand colours - use these to build component tokens below */
   --purple-deep: #433079;
   --purple-mid: #b6a5eb;
   --purple-light: #d3bbe3;
@@ -55,7 +55,7 @@ html {
   --color-nav-shadow: none;
   --color-img-filter: none;
 
-  /* Home events section (opposite of page bg) — dark mode: section is light */
+  /* Home events section (opposite of page bg) - dark mode: section is light */
   --he-bg: #f0eeea;
   --he-text: #0a0a0a;
   --he-text-muted: #888;
@@ -115,7 +115,7 @@ html {
   --color-nav-shadow: 0 4px 24px rgba(0, 0, 0, 0.07);
   --color-img-filter: invert(1);
 
-  /* Home events section — light mode: section is dark */
+  /* Home events section - light mode: section is dark */
   --he-bg: #0a0a0a;
   --he-text: #f0eeea;
   --he-text-muted: #aaa;
@@ -280,7 +280,7 @@ nav.scrolled .nav-logo img {
   transition: color 0.2s;
 }
 
-/* Left-to-right purple underline on hover — top-level nav headers only */
+/* Left-to-right purple underline on hover - top-level nav headers only */
 .nav-item > a::after,
 .nav-trigger::after {
   content: '';
@@ -446,7 +446,7 @@ nav.scrolled .nav-controls {
   height: 22px;
 }
 
-/* Skiper-UI toggle — crescent cutout starts off-screen right (sun state) */
+/* Skiper-UI toggle - crescent cutout starts off-screen right (sun state) */
 .skiper-svg .crescent {
   transform: translateX(22px);
   transition: transform 0.35s cubic-bezier(0.76, 0, 0.24, 1);
@@ -457,7 +457,7 @@ nav.scrolled .nav-controls {
   transform: translateX(0);
 }
 
-/* Sun rays — visible and full-size by default */
+/* Sun rays - visible and full-size by default */
 .skiper-svg .rays {
   transform-box: fill-box;
   transform-origin: center;
@@ -568,7 +568,7 @@ nav.scrolled .nav-controls {
   text-align: center;
 }
 
-/* LINE1 — serif display headline */
+/* LINE1 - serif display headline */
 .typewriter-line:first-child {
   font-family: var(--font-serif);
   font-size: clamp(var(--text-subheading), 3vw, var(--text-heading-sm));
@@ -579,13 +579,15 @@ nav.scrolled .nav-controls {
   min-height: 1.2em;
 }
 
-/* LINE2 — mono caption (cycling subtitle) */
+/* LINE2 - mono caption (cycling subtitle) */
 .typewriter-line:last-child {
   font-family: var(--font-mono);
   font-size: var(--text-body-sm);
   line-height: var(--leading-body-sm);
   letter-spacing: var(--tracking-body-sm);
-  height: calc(3 * 1.35em); /* fixed — prevents logo from jumping as text wraps */
+  height: calc(
+    3 * 1.35em
+  ); /* fixed - prevents logo from jumping as text wraps */
   overflow: hidden;
   font-weight: 400;
   color: var(--color-text-muted);
@@ -640,7 +642,7 @@ nav.scrolled .nav-controls {
   will-change: left, top;
 } */
 
-/* ── View Transition — circular wipe ── */
+/* ── View Transition - circular wipe ── */
 ::view-transition-old(root),
 ::view-transition-new(root) {
   animation: none;
@@ -657,7 +659,7 @@ nav.scrolled .nav-controls {
 /* ── About Us ── */
 
 /*
-  The about section is the inverse of the hero — in dark mode it uses a
+  The about section is the inverse of the hero - in dark mode it uses a
   light background, in light mode it uses a dark background. This creates
   a strong visual break regardless of which theme is active.
 
@@ -775,7 +777,7 @@ nav.scrolled .nav-controls {
   z-index: 0;
 }
 
-/* Canvas sits on top of lines — only draws the interactive dots */
+/* Canvas sits on top of lines - only draws the interactive dots */
 .weekly-grid-canvas {
   position: absolute;
   inset: 0;
@@ -1103,6 +1105,21 @@ nav.scrolled .nav-controls {
   grid-column: 1 / -1;
 }
 
+.he-detail-grid.wine-only .he-detail-card {
+  height: 600px;
+  margin: 0 auto;
+}
+
+.he-detail-grid.wine-only .he-card-inner,
+.he-detail-grid.wine-only .he-card-face {
+  height: 100%;
+}
+
+.he-detail-grid.wine-only .he-detail-card-img {
+  height: 420px;
+  aspect-ratio: unset;
+}
+
 .he-detail-card {
   border-radius: 16px;
   border: 1px solid var(--he-border);
@@ -1160,7 +1177,8 @@ nav.scrolled .nav-controls {
 }
 
 .he-detail-card-body {
-  padding: clamp(12px, 1.4vw, 18px) clamp(12px, 1.6vw, 18px) clamp(12px, 1.6vw, 18px);
+  padding: clamp(12px, 1.4vw, 18px) clamp(12px, 1.6vw, 18px)
+    clamp(12px, 1.6vw, 18px);
   display: flex;
   flex-direction: column;
   gap: 6px;
@@ -1246,8 +1264,9 @@ nav.scrolled .nav-controls {
 
 .mtt-group-photo img {
   width: 100%;
-  height: clamp(200px, 28vw, 380px);
+  height: clamp(300px, 42vw, 570px);
   object-fit: cover;
+  object-position: center 5%;
   display: block;
 }
 
@@ -1493,9 +1512,33 @@ nav.scrolled .nav-controls {
   border-color: rgba(0, 0, 0, 0.1);
 }
 
-/* ── Show More button (mobile only — hidden on desktop) ── */
+/* ── Show More button (mobile only - hidden on desktop) ── */
 .mtt-show-more {
-  display: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 14px 0;
+  background: none;
+  border: 1px solid var(--color-nav-border);
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: var(--text-body-sm);
+  letter-spacing: 0.08em;
+  color: var(--color-text);
+  cursor: pointer;
+  opacity: 0.7;
+  transition:
+    opacity 0.2s,
+    border-color 0.2s;
+}
+
+.mtt-show-more:hover,
+.mtt-show-more.expanded {
+  opacity: 1;
+  border-color: var(--color-accent);
+  color: var(--color-accent);
 }
 
 /* ── Tier boxes ── */
@@ -1551,7 +1594,7 @@ nav.scrolled .nav-controls {
 .mtt-card-scene {
   perspective: 1000px;
   width: 100%;
-  height: 330px;
+  height: 420px;
 }
 
 .mtt-card-inner {
@@ -1586,7 +1629,9 @@ nav.scrolled .nav-controls {
   align-items: center;
   padding: 24px 16px 18px;
   gap: 10px;
-  transition: border-color 0.25s, background 0.25s;
+  transition:
+    border-color 0.25s,
+    background 0.25s;
 }
 
 /* ── Front face ── */
@@ -1642,7 +1687,9 @@ nav.scrolled .nav-controls {
   font-size: 12px;
   color: var(--color-text-muted);
   cursor: pointer;
-  transition: background 0.2s, color 0.2s;
+  transition:
+    background 0.2s,
+    color 0.2s;
   flex-shrink: 0;
   align-self: flex-end;
 }
@@ -1663,8 +1710,8 @@ nav.scrolled .nav-controls {
 }
 
 .mtt-card-photo {
-  width: 80px;
-  height: 80px;
+  width: 160px;
+  height: 160px;
   border-radius: 50%;
   object-fit: cover;
   display: block;
@@ -1722,7 +1769,7 @@ nav.scrolled .nav-controls {
   text-align: center;
 }
 
-/* ── Social buttons (front — icon only) ── */
+/* ── Social buttons (front - icon only) ── */
 .mtt-card-socials {
   display: flex;
   gap: 7px;
@@ -1740,7 +1787,10 @@ nav.scrolled .nav-controls {
   border: 1px solid rgba(255, 255, 255, 0.1);
   color: var(--color-text-muted);
   text-decoration: none;
-  transition: background 0.2s, color 0.2s, border-color 0.2s;
+  transition:
+    background 0.2s,
+    color 0.2s,
+    border-color 0.2s;
 }
 
 .mtt-social-btn:hover {
@@ -1774,8 +1824,8 @@ nav.scrolled .nav-controls {
 
 /* ── Back face content ── */
 .mtt-back-photo {
-  width: 54px;
-  height: 54px;
+  width: 160px;
+  height: 160px;
   border-radius: 50%;
   object-fit: cover;
   display: block;
@@ -1801,7 +1851,7 @@ nav.scrolled .nav-controls {
   flex: 1;
 }
 
-/* ── Social links (back — icon + label) ── */
+/* ── Social links (back - icon + label) ── */
 .mtt-back-socials {
   display: flex;
   gap: 6px;
@@ -1824,7 +1874,10 @@ nav.scrolled .nav-controls {
   font-size: 10px;
   letter-spacing: 0.04em;
   text-decoration: none;
-  transition: background 0.2s, color 0.2s, border-color 0.2s;
+  transition:
+    background 0.2s,
+    color 0.2s,
+    border-color 0.2s;
   white-space: nowrap;
 }
 
@@ -1845,12 +1898,14 @@ nav.scrolled .nav-controls {
 
 /* ── Sponsor Us Section ── */
 /*
-  Follows MeetTheTeam (dark), so this section is light — uses --he-bg tokens.
+  Follows MeetTheTeam (dark), so this section is light - uses --he-bg tokens.
 */
 .sp-section {
   background: var(--he-bg);
   color: var(--he-text);
-  transition: background 0.3s ease, color 0.3s ease;
+  transition:
+    background 0.3s ease,
+    color 0.3s ease;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1967,14 +2022,18 @@ nav.scrolled .nav-controls {
   text-decoration: none;
   border: none;
   cursor: pointer;
-  transition: background 0.2s, color 0.2s, border-color 0.2s, gap 0.2s;
+  transition:
+    background 0.2s,
+    color 0.2s,
+    border-color 0.2s,
+    gap 0.2s;
 }
 
 .sp-cta:hover {
   background: #5a3fa0;
 }
 
-/* French variant — outlined */
+/* French variant - outlined */
 .sp-cta--fr {
   background: transparent;
   border: 2px solid var(--color-accent);
@@ -2035,8 +2094,12 @@ nav.scrolled .nav-controls {
 }
 
 @keyframes sp-scroll {
-  from { transform: translateX(0); }
-  to   { transform: translateX(-50%); }
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
 }
 
 .sp-logo {
@@ -2050,7 +2113,9 @@ nav.scrolled .nav-controls {
   background: rgba(10, 10, 10, 0.03);
   white-space: nowrap;
   flex-shrink: 0;
-  transition: border-color 0.2s, background 0.2s;
+  transition:
+    border-color 0.2s,
+    background 0.2s;
 }
 
 .sp-logo:hover {
@@ -2086,7 +2151,9 @@ nav.scrolled .nav-controls {
   object-fit: contain;
   opacity: 0.55;
   filter: grayscale(1);
-  transition: opacity 0.2s, filter 0.2s;
+  transition:
+    opacity 0.2s,
+    filter 0.2s;
 }
 
 .sp-logo:hover img {
@@ -2103,7 +2170,9 @@ nav.scrolled .nav-controls {
   /* bottom padding creates space for the half-visible watermark logo */
   padding: clamp(48px, 7vw, 80px) clamp(24px, 6vw, 80px);
   border-top: 1px solid rgba(255, 255, 255, 0.06);
-  transition: background 0.3s ease, color 0.3s ease;
+  transition:
+    background 0.3s ease,
+    color 0.3s ease;
 }
 
 [data-theme='light'] .footer {
@@ -2265,32 +2334,6 @@ nav.scrolled .nav-controls {
     font-size: clamp(42px, 12vw, 72px);
   }
 
-  .mtt-show-more {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    width: 100%;
-    padding: 14px 0;
-    background: none;
-    border: 1px solid var(--color-nav-border);
-    border-radius: 999px;
-    font-family: var(--font-mono);
-    font-size: var(--text-body-sm);
-    letter-spacing: 0.08em;
-    color: var(--color-text);
-    cursor: pointer;
-    opacity: 0.7;
-    transition: opacity 0.2s, border-color 0.2s;
-  }
-
-  .mtt-show-more:hover,
-  .mtt-show-more.expanded {
-    opacity: 1;
-    border-color: var(--color-accent);
-    color: var(--color-accent);
-  }
-
   /* ── Events grid: single column on mobile ── */
   .he-detail-grid {
     grid-template-columns: 1fr;
@@ -2305,7 +2348,7 @@ nav.scrolled .nav-controls {
     margin-top: 4px;
     padding: 14px 0;
     background: none;
-    border: 1px solid var(--he-border, rgba(255,255,255,0.1));
+    border: 1px solid var(--he-border, rgba(255, 255, 255, 0.1));
     border-radius: 999px;
     font-family: var(--font-mono);
     font-size: var(--text-body-sm);
@@ -2313,7 +2356,10 @@ nav.scrolled .nav-controls {
     color: var(--he-text);
     cursor: pointer;
     opacity: 0.7;
-    transition: opacity 0.2s, border-color 0.2s, color 0.2s;
+    transition:
+      opacity 0.2s,
+      border-color 0.2s,
+      color 0.2s;
   }
 
   .he-show-more:hover,
@@ -2332,7 +2378,6 @@ nav.scrolled .nav-controls {
     font-size: 11px;
   }
 }
-
 
 /* ── Hamburger button (hidden on desktop) ── */
 .nav-hamburger {
@@ -2496,7 +2541,9 @@ nav.scrolled .nav-controls {
   color: var(--color-text);
   text-decoration: none;
   opacity: 0.7;
-  transition: color 0.2s, opacity 0.2s;
+  transition:
+    color 0.2s,
+    opacity 0.2s;
   border-left: none;
 }
 
@@ -2581,7 +2628,6 @@ nav.scrolled .nav-controls {
     grid-template-columns: 1fr;
   }
 }
-
 
 @media (max-width: 860px) {
   .weekly-event,

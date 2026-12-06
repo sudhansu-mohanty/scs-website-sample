@@ -1,7 +1,7 @@
 import { useState } from 'react'
 
 /*
-  Custom hook — a function that starts with "use" and packages up
+  Custom hook - a function that starts with "use" and packages up
   state + logic so any component can use it without repeating code.
 
   This hook owns everything about theming:
@@ -14,7 +14,7 @@ import { useState } from 'react'
 */
 export function useTheme() {
   /*
-    useState — React's way of storing data that can change.
+    useState - React's way of storing data that can change.
     The value passed in is the INITIAL state (runs once on mount).
     We read localStorage so the correct theme is set from the start.
 

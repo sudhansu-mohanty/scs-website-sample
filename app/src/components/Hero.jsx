@@ -3,7 +3,7 @@ import DotGrid from './DotGrid'
 
 const LINE1 = 'Welcome to SCS Concordia'
 const CYCLING_LINES = [
-  'Software Engineering and Computer Science Society at Concordia University — a student-run organization built by and for CS and SE students.',
+  'Software Engineering and Computer Science Society at Concordia University - a student-run organization built by and for CS and SE students.',
   'Our mission is to bridge the gap between students and the tech industry'
 ]
 const TYPE_DELAY = 42   // ms per character typed

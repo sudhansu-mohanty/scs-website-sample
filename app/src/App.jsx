@@ -12,7 +12,7 @@ import SponsorUs from './components/SponsorUs'
 import Footer from './components/Footer'
 
 /*
-  App is the root component — it owns the state that multiple
+  App is the root component - it owns the state that multiple
   child components need to share.
 
   State that lives here:
@@ -20,8 +20,8 @@ import Footer from './components/Footer'
     - showIntro            (should we render the intro overlay?)
     - handsIn / textIn     (trigger animations in Hero after intro)
 
-  This pattern — keeping shared state at the top and passing it down
-  as props — is called "lifting state up". It's a core React pattern.
+  This pattern - keeping shared state at the top and passing it down
+  as props - is called "lifting state up". It's a core React pattern.
 */
 export default function App() {
   const { theme, toggleTheme } = useTheme()
@@ -48,7 +48,7 @@ export default function App() {
 
   /*
     Called by IntroOverlay when its fade-out transition ends.
-    We update state here — React re-renders automatically.
+    We update state here - React re-renders automatically.
   */
   const handleIntroComplete = () => {
     setShowIntro(false)
@@ -59,7 +59,7 @@ export default function App() {
   return (
     <>
       {/*
-        Conditional rendering — IntroOverlay only exists in the DOM
+        Conditional rendering - IntroOverlay only exists in the DOM
         while showIntro is true. When setShowIntro(false) is called,
         React removes it entirely. No display:none hacks needed.
       */}

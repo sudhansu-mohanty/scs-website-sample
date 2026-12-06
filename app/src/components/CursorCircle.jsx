@@ -10,7 +10,7 @@ import { useEffect, useRef } from 'react'
   React approach:
     - useRef gives us a reference to the div without querying the DOM
     - useEffect sets up the listeners after render and cleans them up on unmount
-      (preventing memory leaks — something vanilla JS often forgets to handle)
+      (preventing memory leaks - something vanilla JS often forgets to handle)
 */
 export default function CursorCircle() {
   const ref = useRef(null)
