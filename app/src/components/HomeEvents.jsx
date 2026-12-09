@@ -14,6 +14,8 @@ function useIsMobile() {
   return isMobile
 }
 
+const BASE = import.meta.env.BASE_URL
+
 const DETAILS = {
   COMPETITIONS: {
     description:
@@ -45,7 +47,7 @@ const DETAILS = {
         desc: 'A global programming competition where teams solve complex algorithmic problems under time pressure. Fall tryouts, worldwide representation.',
       },
       {
-        image: 'https://picsum.photos/seed/h2f/400/260',
+        image: `${BASE}images/cards/academic/hack2thefuture.JPG`,
         title: 'Hack 2 the Future',
         desc: "A forward-thinking hackathon challenging students to build solutions for tomorrow's problems. Push boundaries, experiment boldly, and compete for prizes.",
       },
@@ -53,37 +55,27 @@ const DETAILS = {
   },
   ACADEMIC: {
     description:
-      'Sharpen your skills and grow your career. SCS runs workshops, panels, and prep sessions designed to help Concordia CS students thrive - in class, in interviews, and beyond.',
+      'Sharpen your skills and grow your career. SCS runs workshops, panels, and networking events designed to help Concordia CS students thrive - in class, in interviews, and beyond.',
     events: [
       {
-        image: 'https://picsum.photos/seed/acad-1/400/260',
-        title: 'Technical Interview Prep',
-        desc: "Mock interviews, LeetCode walkthroughs, and whiteboard practice led by students who've landed top internships. Runs every fall and winter.",
+        image: `${BASE}images/cards/academic/interscience-networking.jpg`,
+        title: 'Inter-Science Networking Event',
+        desc: 'In collaboration with CUBCAPS and BSA, we brought together 7 speakers and 40 students from across STEM disciplines — software, chem, bio, and more — to connect and learn from one another. April 2, 2026 · H665.',
       },
       {
-        image: 'https://picsum.photos/seed/acad-2/400/260',
-        title: 'Resume Workshop',
-        desc: "Get your resume reviewed by peers and industry mentors. Learn how to frame your projects, highlight your skills, and pass the recruiter's first scan.",
+        image: `${BASE}images/cards/academic/nbc-trade.png`,
+        title: 'NBC Workshop — Low Latency Trading',
+        desc: 'A technical workshop on low-latency trading platform engineering led by Liamo, an Analyst at NBC Capital Markets. Covered hedging, arbitrage, trading algorithms, and career advice — timed with NBC\'s summer internship opening. Sept 28, 2026 · H665.',
       },
       {
-        image: 'https://picsum.photos/seed/acad-3/400/260',
-        title: 'Industry Panel',
-        desc: 'Hear directly from engineers, PMs, and founders at top tech companies. Ask real questions, make real connections - held each semester.',
+        image: `${BASE}images/cards/academic/cybersecurity-panel.jpg`,
+        title: 'Cybersecurity Panel',
+        desc: 'Three cybersecurity professionals from GoSecure, NetRunSecurity, and Flare/NorthSec shared their journeys in ethical hacking, pen testing, and malware research. Students stayed long after to keep the conversation going. March 18, 2026 · MB 2.130.',
       },
       {
-        image: 'https://picsum.photos/seed/acad-4/400/260',
-        title: 'Coding Workshops',
-        desc: 'Hands-on sessions covering web dev, data structures, machine learning, and more. Open to all skill levels, run by fellow students.',
-      },
-      {
-        image: 'https://picsum.photos/seed/acad-5/400/260',
-        title: 'Study Hall',
-        desc: 'Structured peer study sessions before midterms and finals. Bring your notes, find your group, and tackle the hardest courses together.',
-      },
-      {
-        image: 'https://picsum.photos/seed/acad-6/400/260',
-        title: 'Grad School Info Night',
-        desc: "Thinking about a master's or PhD? Current grad students and professors break down the application process, research opportunities, and funding.",
+        image: `${BASE}images/cards/competitions/intern-panel.jpg`,
+        title: 'Intern Showcase & Panel',
+        desc: '5 Big Tech interns from Meta, Google, Amazon, Tesla, Wealthsimple, and more spoke candidly about applications, AI interviews, reneging, referrals, and company culture. 84 attendees (125 registered) — students stayed over an hour after it ended. Oct 27, 2026 · H520.',
       },
     ],
   },
@@ -135,8 +127,6 @@ const DETAILS = {
     ],
   },
 }
-
-const BASE = import.meta.env.BASE_URL
 
 const ITEMS = [
   {

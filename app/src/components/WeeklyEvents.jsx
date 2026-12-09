@@ -1,4 +1,6 @@
 import { useEffect, useRef } from 'react'
+
+const BASE = import.meta.env.BASE_URL
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { playHover, playClick } from '../utils/sfx'
@@ -14,7 +16,7 @@ const EVENTS = [
     name: 'AlgoTime',
     location: 'H-430',
     time: 'Mondays · 6:00 – 8:00 PM',
-    image: 'https://picsum.photos/seed/algotime-scs/1000/760',
+    image: `${BASE}images/cards/algotime/algotime-homepage.jpg`,
     blurb:
       'Weekly LeetCode practice sessions where we work through coding challenges together, break down patterns, and get faster at the kind of problems that show up in technical interviews.',
     points: [
@@ -27,7 +29,7 @@ const EVENTS = [
     name: 'Tech Hour',
     location: 'H-430',
     time: 'Wednesdays · 6:00 – 8:00 PM',
-    image: 'https://picsum.photos/seed/techhour-scs/1000/760',
+    image: `${BASE}images/cards/tech-hour/techhour-card.jpg`,
     blurb:
       'Hands-on build sessions where you ship a small software project in under two hours. Bring an idea or borrow one of ours, then try out the newest APIs and AI tools while you build.',
     points: [
