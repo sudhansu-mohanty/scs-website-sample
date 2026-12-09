@@ -49,7 +49,7 @@ const BASE = import.meta.env.BASE_URL
 const ALL_MEMBERS = [
   {
     name: 'Paulina Aguayo Dupin',
-    role: 'Co-President',
+    role: 'President',
     tier: 'president',
     team: 'presidents',
     bio: 'Co-President of SCS Concordia, leading the society with a focus on student growth, community, and industry connections.',
@@ -84,7 +84,7 @@ const ALL_MEMBERS = [
 
   {
     name: 'Sudhansu Mohanty',
-    role: 'Marketing',
+    role: 'VP Marketing - Graphics',
     tier: 'vp',
     team: 'marketing',
     bio: "Driving SCS marketing efforts to amplify the society's presence on campus and beyond.",
@@ -92,11 +92,11 @@ const ALL_MEMBERS = [
     linkedin: '#',
     link: '#',
     image: `${BASE}images/teams/marketing/sudhansu.JPG`,
-    imagePosition: 'center 50%',
+    imagePosition: 'center 10%',
   },
   {
     name: 'Mia Matsumoto-Depatie',
-    role: 'Marketing',
+    role: 'VP Marketing - Social Media',
     tier: 'vp',
     team: 'marketing',
     bio: 'Creating compelling content and campaigns that connect the SCS community.',
@@ -104,11 +104,11 @@ const ALL_MEMBERS = [
     linkedin: '#',
     link: '#',
     image: `${BASE}images/teams/marketing/mia.jpg`,
-    imagePosition: 'center 50%',
+    imagePosition: 'center 10%',
   },
   {
     name: 'Dana Abousharbin',
-    role: 'Academic Events',
+    role: ' VP Academic Events',
     tier: 'vp',
     team: 'academic',
     bio: 'Organising academic programs and workshops to help students thrive in their studies and careers.',
@@ -119,7 +119,7 @@ const ALL_MEMBERS = [
   },
   {
     name: 'Alexander Chneerov',
-    role: 'Competitions',
+    role: 'VP Competitions',
     tier: 'vp',
     team: 'competitions',
     bio: 'Leading SCS competition initiatives and building a culture of technical excellence at Concordia.',
@@ -130,7 +130,7 @@ const ALL_MEMBERS = [
   },
   {
     name: 'Renaud Bernier',
-    role: 'Finance',
+    role: 'VP Finance',
     tier: 'vp',
     team: 'finance',
     bio: 'Managing SCS finances to ensure every team has the resources to run great events.',
@@ -141,7 +141,7 @@ const ALL_MEMBERS = [
   },
   {
     name: 'Alisa Ignatina',
-    role: 'Social Events',
+    role: 'VP Social Events',
     tier: 'vp',
     team: 'social',
     bio: 'Creating the social experiences that bring the SCS community together all year long.',
@@ -149,7 +149,7 @@ const ALL_MEMBERS = [
     linkedin: '#',
     link: '#',
     image: `${BASE}images/teams/social/alisa.JPG`,
-    imagePosition: 'center 50%',
+    imagePosition: 'center 10%',
   },
 
   {
@@ -633,7 +633,11 @@ function MemberCard({ member, isFlipped, onFlip }) {
               src={member.image}
               alt={member.name}
               className="mtt-card-photo"
-              style={member.imagePosition ? { objectPosition: member.imagePosition } : undefined}
+              style={
+                member.imagePosition
+                  ? { objectPosition: member.imagePosition }
+                  : undefined
+              }
             />
             {member.subteam && member.subteam !== 'ALL' && (
               <span className="mtt-card-sub-badge">{member.subteam}</span>
@@ -689,7 +693,11 @@ function MemberCard({ member, isFlipped, onFlip }) {
             src={member.image}
             alt={member.name}
             className="mtt-back-photo"
-            style={member.imagePosition ? { objectPosition: member.imagePosition } : undefined}
+            style={
+              member.imagePosition
+                ? { objectPosition: member.imagePosition }
+                : undefined
+            }
           />
           <div className="mtt-back-info">
             <h4 className="mtt-card-name">{member.name}</h4>
@@ -800,10 +808,7 @@ export default function MeetTheTeam() {
         transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
         viewport={{ once: true }}
       >
-        <img
-          src={`${BASE}images/teams/main-team.jpg`}
-          alt="SCS Team"
-        />
+        <img src={`${BASE}images/teams/main-team.jpg`} alt="SCS Team" />
         <div className="mtt-group-photo-overlay" />
         <div className="mtt-group-photo-tag">SCS 2026–27</div>
       </motion.div>
@@ -917,9 +922,7 @@ export default function MeetTheTeam() {
 
           const HIDDEN_TIERS = ['director', 'fyre']
           const isCollapsed =
-            !isFiltered &&
-            !showAllMobile &&
-            HIDDEN_TIERS.includes(tier.id)
+            !isFiltered && !showAllMobile && HIDDEN_TIERS.includes(tier.id)
 
           return (
             <Fragment key={tier.id}>

@@ -1584,7 +1584,7 @@ nav.scrolled .nav-controls {
 
 .mtt-tier-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 240px));
+  grid-template-columns: repeat(auto-fit, minmax(200px, 220px));
   gap: clamp(14px, 2vw, 20px);
   justify-content: center;
   width: 100%;
@@ -1663,7 +1663,6 @@ nav.scrolled .nav-controls {
   border: 1px solid rgba(182, 165, 235, 0.2);
   justify-content: flex-start;
   overflow: hidden;
-  position: relative;
 }
 
 [data-theme='light'] .mtt-card-back {
