@@ -8,7 +8,9 @@ const __dirname = dirname(fileURLToPath(import.meta.url))
 
 // https://vite.dev/config/
 export default defineConfig({
-  base: '/scs-website-sample/',
+  //   base: '/scs-website-sample/',
+
+  base: '/',
   plugins: [react(), tailwindcss()],
   resolve: {
     alias: {
