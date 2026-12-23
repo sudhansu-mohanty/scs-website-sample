@@ -1,5 +1,7 @@
 import { motion } from 'framer-motion'
 
+const BASE = import.meta.env.BASE_URL
+
 const METRICS = [
   { value: '600+', label: 'Active Members' },
   { value: '20+', label: 'Events per Year' },
@@ -93,14 +95,13 @@ export default function SponsorUs() {
           whileInView="visible"
           viewport={{ once: true }}
         >
-          {/* Replace href values with the actual EN/FR package URLs */}
-          <motion.a href="#" className="sp-cta" whileHover={{ gap: '16px' }}>
+          <motion.a href={`${BASE}docs/Sponsorship Package 2025-2026 English.pdf`} target="_blank" rel="noreferrer" className="sp-cta" whileHover={{ gap: '16px' }}>
             View Sponsorship Package
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               <path d="M5 12h14M12 5l7 7-7 7" />
             </svg>
           </motion.a>
-          <motion.a href="#" className="sp-cta sp-cta--fr" whileHover={{ gap: '16px' }}>
+          <motion.a href={`${BASE}docs/Sponsorship Package 2025-2026 French.pdf`} target="_blank" rel="noreferrer" className="sp-cta sp-cta--fr" whileHover={{ gap: '16px' }}>
             Voir le forfait de commandite
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               <path d="M5 12h14M12 5l7 7-7 7" />

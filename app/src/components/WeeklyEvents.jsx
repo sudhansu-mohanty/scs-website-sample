@@ -219,7 +219,7 @@ export default function WeeklyEvents() {
 
               <a
                 className="weekly-cta"
-                href="https://discord.gg/scsconcordia"
+                href="https://discord.gg/Y7XzZTU5cY"
                 target="_blank"
                 rel="noopener noreferrer"
                 onMouseEnter={playHover}

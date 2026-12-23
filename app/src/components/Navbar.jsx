@@ -25,12 +25,12 @@ const NAV_ITEMS = [
   {
     label: 'Contact',
     children: [
-      { label: 'Instagram', href: '#' },
-      { label: 'LinkedIn', href: '#' },
-      { label: 'Discord', href: '#' },
-      { label: 'Facebook', href: '#' },
-      { label: 'Newsletter', href: '#' },
-      { label: 'Email', href: '#' },
+      { label: 'Instagram', href: 'https://www.instagram.com/scs.concordia/' },
+      { label: 'LinkedIn', href: 'https://www.linkedin.com/company/scs-concordia/' },
+      { label: 'Discord', href: 'https://discord.gg/Y7XzZTU5cY' },
+      { label: 'Facebook', href: 'https://www.facebook.com/scsconcordia' },
+      { label: 'Newsletter', href: 'https://scsconcordia.us12.list-manage.com/subscribe?u=4c052a132d5eb23fe2e2712b9&id=22644f4443' },
+      { label: 'Email', href: 'mailto:communications.scs@ecaconcordia.ca' },
     ],
   },
   { label: 'Links', href: 'https://linktr.ee/scsconcordia', external: true },

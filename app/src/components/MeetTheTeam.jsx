@@ -787,7 +787,7 @@ export default function MeetTheTeam() {
       : activeTeam.label
 
   return (
-    <section className="mtt-section">
+    <section className="mtt-section" id="team">
       {/* ── Heading ── */}
       <motion.h2
         className="mtt-heading"

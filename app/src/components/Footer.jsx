@@ -32,16 +32,16 @@ export default function Footer() {
           </div>
           <div className="footer-col">
             <h4 className="footer-col-heading">Connect</h4>
-            <a href="#" target="_blank" rel="noreferrer" className="footer-link">Instagram</a>
-            <a href="#" target="_blank" rel="noreferrer" className="footer-link">LinkedIn</a>
-            <a href="#" target="_blank" rel="noreferrer" className="footer-link">Discord</a>
-            <a href="#" target="_blank" rel="noreferrer" className="footer-link">Facebook</a>
+            <a href="https://www.instagram.com/scs.concordia/" target="_blank" rel="noreferrer" className="footer-link">Instagram</a>
+            <a href="https://www.linkedin.com/company/scs-concordia/" target="_blank" rel="noreferrer" className="footer-link">LinkedIn</a>
+            <a href="https://discord.gg/Y7XzZTU5cY" target="_blank" rel="noreferrer" className="footer-link">Discord</a>
+            <a href="https://www.facebook.com/scsconcordia" target="_blank" rel="noreferrer" className="footer-link">Facebook</a>
           </div>
           <div className="footer-col">
             <h4 className="footer-col-heading">Get involved</h4>
-            <a href="#" className="footer-link">Join the team</a>
-            <a href="#" className="footer-link">Sponsor us</a>
-            <a href="#" className="footer-link">Contact</a>
+            <a href="https://discord.gg/Y7XzZTU5cY" target="_blank" rel="noreferrer" className="footer-link">Join the team</a>
+            <a href="#sponsor" className="footer-link">Sponsor us</a>
+            <a href="mailto:communications.scs@ecaconcordia.ca" className="footer-link">Contact</a>
           </div>
         </div>
 

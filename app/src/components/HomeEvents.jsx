@@ -22,12 +22,12 @@ const DETAILS = {
       'Test your skills, build under pressure, and go head-to-head with the best. SCS organises and supports competitions spanning hackathons, programming contests, and industry challenges - all open to Concordia students.',
     events: [
       {
-        image: 'https://scsconcordia.com/src/pics/hw.jpg',
+        image: `${BASE}images/cards/competitions/Hello-World.jpg`,
         title: 'Hello World Hackathon',
         desc: 'New to coding? The Hello World Competition is the perfect starting point. Explore programming, showcase your creativity, and build your first project - held mid-September.',
       },
       {
-        image: 'https://scsconcordia.com/src/pics/csgames.jpg',
+        image: `${BASE}images/cards/competitions/CS Games vendredi - 012.jpg`,
         title: 'CS Games',
         desc: 'Face off against the sharpest minds from universities across the country. Tryouts run January–February, with the national competition in March.',
       },
@@ -47,7 +47,7 @@ const DETAILS = {
         desc: 'A global programming competition where teams solve complex algorithmic problems under time pressure. Fall tryouts, worldwide representation.',
       },
       {
-        image: `${BASE}images/cards/academic/hack2thefuture.JPG`,
+        image: `${BASE}images/cards/competitions/hack2thefuture.JPG`,
         title: 'Hack 2 the Future',
         desc: "A forward-thinking hackathon challenging students to build solutions for tomorrow's problems. Push boundaries, experiment boldly, and compete for prizes.",
       },
